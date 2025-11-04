@@ -10,7 +10,7 @@ import { Switch } from '/@/shared/components/switch/switch';
 import { PlaybackType } from '/@/shared/types/types';
 
 const localSettings = isElectron() ? window.api.localSettings : null;
-const isWindows = isElectron() ? window.api.utils.isWindows() : false;
+const isLinux = isElectron() ? window.api.utils.isLinux() : false;
 
 export const WindowHotkeySettings = () => {
     const { t } = useTranslation();
@@ -25,7 +25,7 @@ export const WindowHotkeySettings = () => {
                     defaultChecked={settings.globalMediaHotkeys}
                     disabled={
                         !isElectron() ||
-                        (enableMediaSession && isWindows && playbackType === PlaybackType.WEB)
+                        (!isLinux && enableMediaSession && playbackType === PlaybackType.WEB)
                     }
                     onChange={(e) => {
                         setSettings({
